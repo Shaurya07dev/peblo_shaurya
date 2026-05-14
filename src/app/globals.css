@@ -1,26 +1,296 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================
+   Pebble Play Design System Tokens
+   ============================================ */
+
+@theme {
+  /* Primary Palette */
+  --color-peblo-purple: #7C5CFF;
+  --color-peblo-purple-light: #9B82FF;
+  --color-peblo-purple-dark: #5A3FCC;
+  
+  /* Accent Pastels */
+  --color-peblo-mint: #A8E6CF;
+  --color-peblo-peach: #FFB7B2;
+  --color-peblo-sky: #87CEEB;
+  --color-peblo-sunny: #FFE66D;
+  
+  /* Neutrals */
+  --color-peblo-bg: #FAF9F7;
+  --color-peblo-surface: #FFFFFF;
+  --color-peblo-surface-alt: #F3F1ED;
+  --color-peblo-border: #E8E5DF;
+  --color-peblo-text: #2D2D2D;
+  --color-peblo-text-secondary: #6B6B6B;
+  --color-peblo-text-muted: #9B9B9B;
+  
+  /* Semantic */
+  --color-peblo-success: #4CAF50;
+  --color-peblo-warning: #FF9800;
+  --color-peblo-error: #EF5350;
+  --color-peblo-info: #42A5F5;
+  
+  /* Shadows */
+  --shadow-peblo-sm: 0 2px 8px rgba(124, 92, 255, 0.08);
+  --shadow-peblo-md: 0 4px 16px rgba(124, 92, 255, 0.12);
+  --shadow-peblo-lg: 0 8px 32px rgba(124, 92, 255, 0.16);
+  --shadow-peblo-glow: 0 0 20px rgba(124, 92, 255, 0.25);
+
+  /* Radii */
+  --radius-peblo-sm: 12px;
+  --radius-peblo-md: 16px;
+  --radius-peblo-lg: 24px;
+  --radius-peblo-pill: 999px;
+  --radius-peblo-blob: 30% 70% 70% 30% / 30% 30% 70% 70%;
+
+  /* Fonts */
+  --font-heading: 'Quicksand', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+
+  /* Animation */
+  --ease-peblo: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ============================================
+   Base Styles
+   ============================================ */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  background-color: var(--color-peblo-bg);
+  color: var(--color-peblo-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+/* ============================================
+   Scrollbar Styling
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-peblo-border);
+  border-radius: var(--radius-peblo-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-peblo-text-muted);
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+.peblo-card {
+  background: var(--color-peblo-surface);
+  border-radius: var(--radius-peblo-lg);
+  box-shadow: var(--shadow-peblo-sm);
+  border: 1px solid var(--color-peblo-border);
+  transition: box-shadow 0.3s var(--ease-peblo), transform 0.3s var(--ease-peblo);
+}
+
+.peblo-card:hover {
+  box-shadow: var(--shadow-peblo-md);
+  transform: translateY(-2px);
+}
+
+.peblo-btn-primary {
+  background: var(--color-peblo-purple);
+  color: white;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-peblo-pill);
+  padding: 12px 28px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-peblo);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.peblo-btn-primary:hover {
+  background: var(--color-peblo-purple-dark);
+  box-shadow: var(--shadow-peblo-glow);
+  transform: translateY(-1px);
+}
+
+.peblo-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.peblo-btn-secondary {
+  background: var(--color-peblo-surface);
+  color: var(--color-peblo-purple);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  border: 2px solid var(--color-peblo-purple);
+  border-radius: var(--radius-peblo-pill);
+  padding: 10px 24px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-peblo);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.peblo-btn-secondary:hover {
+  background: var(--color-peblo-purple);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.peblo-btn-ghost {
+  background: transparent;
+  color: var(--color-peblo-text-secondary);
+  font-family: var(--font-body);
+  font-weight: 500;
+  border: none;
+  border-radius: var(--radius-peblo-sm);
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.peblo-btn-ghost:hover {
+  background: var(--color-peblo-surface-alt);
+  color: var(--color-peblo-purple);
+}
+
+.peblo-input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid var(--color-peblo-border);
+  border-radius: var(--radius-peblo-md);
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-peblo-text);
+  background: var(--color-peblo-surface);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  outline: none;
+}
+
+.peblo-input:focus {
+  border-color: var(--color-peblo-purple);
+  box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.1);
+}
+
+.peblo-input::placeholder {
+  color: var(--color-peblo-text-muted);
+}
+
+.peblo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: var(--radius-peblo-pill);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-heading);
+}
+
+.peblo-badge-mint {
+  background: rgba(168, 230, 207, 0.3);
+  color: #2E7D56;
+}
+
+.peblo-badge-peach {
+  background: rgba(255, 183, 178, 0.3);
+  color: #C0392B;
+}
+
+.peblo-badge-sky {
+  background: rgba(135, 206, 235, 0.3);
+  color: #1565C0;
+}
+
+.peblo-badge-sunny {
+  background: rgba(255, 230, 109, 0.3);
+  color: #F57F17;
+}
+
+.peblo-badge-purple {
+  background: rgba(124, 92, 255, 0.15);
+  color: var(--color-peblo-purple);
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s var(--ease-peblo) forwards;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.4s var(--ease-peblo) forwards;
+}
+
+.animate-slide-up {
+  animation: slideInUp 0.4s var(--ease-peblo) forwards;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 2s linear infinite;
 }
